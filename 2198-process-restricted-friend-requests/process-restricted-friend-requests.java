@@ -1,5 +1,5 @@
 class Solution {
-    public boolean[] friendRequests(int n, int[][] restrictions, int[][] requests) {
+ public boolean[] friendRequests(int n, int[][] restrictions, int[][] requests) {
         int[] parent = new int[n];
         int[] rank = new int[n];
         for (int i = 0; i < n; i++) parent[i] = i;
