@@ -9,7 +9,7 @@ private final int n, discount;
     }
     public double getBill(int[] product, int[] amount) {
         customers++;
-        long bill = 0;  // bill * 100 can be 2 * 10^10, too much for int
+        long bill = 0; 
         for (int j = 0; j < product.length; j++) bill += price.get(product[j]) * amount[j];
         if (customers % n == 0) return bill * (100 - discount) / 100.0;
         return bill;
