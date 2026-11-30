@@ -56,3 +56,85 @@ cashier.getBill([2,3,5],[5,3,2]);                    // return 2500.0.  7<sup>th
 	<li>At most <code>1000</code> calls will be made to <code>getBill</code>.</li>
 	<li>Answers within <code>10<sup>-5</sup></code> of the actual value will be accepted.</li>
 </ul>
+
+---
+
+## 🧠 AI Explanation
+
+### 💡 Intuition
+
+The problem requires simulating a supermarket cashier system where every $n$-th customer gets a percentage discount. 
+
+To solve this efficiently:
+1. We need $O(1)$ lookups to find the price of any product by its ID. A hash map (`HashMap<Integer, Integer>`) directly maps each product ID to its price.
+2. We need to track the customer count. An internal counter incremented on every call to `getBill` keeps track of the 1-based order of customers.
+3. We check if the customer qualifies for a discount using modulo arithmetic (`customers % n == 0`).
+
+---
+
+### 🔍 Approach
+
+1. **Initialization (`Cashier` constructor)**:
+   - Stores `n` and `discount` in class member variables.
+   - Iterates through the given `products` and `prices` arrays simultaneously, inserting each `(product[i], price[i])` key-value pair into the `price` hash map.
+
+2. **Calculating the Bill (`getBill` method)**:
+   - **Customer Counter**: Increments `customers` by 1 to record the arrival of the current customer.
+   - **Subtotal Accumulation**: Initializes `long bill = 0`. Iterates over the `product` array, retrieves the price of `product[j]` from the `price` map, multiplies it by `amount[j]`, and adds it to `bill`.
+   - **Discount Check**: 
+     - If `customers % n == 0`, the customer is the $n$-th (or $2n$-th, $3n$-th, etc.) customer. The discount formula `bill * (100 - discount) / 100.0` is applied and returned as a `double`.
+     - Otherwise, the full `bill` is returned as a `double`.
+
+---
+
+### 🧩 Algorithm
+
+- **Data Structure**: `HashMap<Integer, Integer>` mapping `product_id -> price`.
+- **State Machine / Counter**: `customers` (integer).
+- **Subtotal Calculation**:
+  $$\text{bill} = \sum_{j=0}^{\text{product.length}-1} \text{price}[product[j]] \times amount[j]$$
+- **Discount Condition**:
+  $$\text{Total} = \begin{cases} \text{bill} \times \frac{100 - \text{discount}}{100.0} & \text{if } \text{customers} \pmod n = 0 \\ \text{bill} & \text{otherwise} \end{cases}$$
+
+---
+
+### ✅ Why This Works
+
+- **$O(1)$ Product Lookup**: The hash map allows direct querying of prices without scanning the product list for each item in the customer's cart.
+- **Sequential Counting**: Incrementing `customers` at the start of `getBill` ensures 1-based indexing for customer visits.
+- **Modulo Precision**: `customers % n == 0` accurately flags every $n$-th call to `getBill`.
+- **Floating-Point Division**: Diving by `100.0` (a double literal) promotes the expression `bill * (100 - discount)` to floating-point arithmetic, preventing integer division truncation.
+
+---
+
+### ⏱️ Complexity
+
+- **Constructor**:
+  - **Time Complexity**: $\mathcal{O}(M)$, where $M$ is the length of the `products` array, as each product is inserted into the hash map once.
+  - **Space Complexity**: $\mathcal{O}(M)$ to store the product-to-price mapping in the `HashMap`.
+
+- **`getBill` Method**:
+  - **Time Complexity**: $\mathcal{O}(K)$, where $K$ is the length of the customer's `product` array. For each item, the hash map lookup and arithmetic operations take $\mathcal{O}(1)$ time.
+  - **Space Complexity**: $\mathcal{O}(1)$ auxiliary space as calculations are performed in-place using scalar variables.
+
+---
+
+### 🧠 DSA Pattern
+
+- **Hashing / Hash Map**: Used for fast key-value lookups (`product ID -> price`).
+- **Simulation / State Tracking**: Maintaining internal class state (`customers`) to keep track of invocations and apply business logic conditionally.
+
+---
+
+### ⚠️ Common Mistakes
+
+1. **Integer Division Truncation**: Writing `/ 100` instead of `/ 100.0` would cause Java to perform integer division before converting to `double`, losing the decimal portion of the discounted bill.
+2. **Modulo vs Counter Reset**: Trying to reset `customers = 0` after every discount instead of using `customers % n == 0`. While resetting works, modulo is simpler and less prone to off-by-one errors.
+3. **Integer Overflow**: Using `int` for `bill` could cause an overflow if a customer buys large quantities of high-priced items. Your solution correctly uses `long bill = 0;` to avoid this issue.
+
+---
+
+### 🚀 Optimization Notes
+
+- The current implementation is optimal for time and space using `HashMap`.
+- Since the problem constraints state `1 <= products[i] <= 200`, a fixed-size integer array `int[] price = new int[201]` could technically replace `HashMap<Integer, Integer>` to avoid object overhead and hashing overhead. However, `HashMap` is already well within performance limits and supports arbitrary product IDs seamlessly.
