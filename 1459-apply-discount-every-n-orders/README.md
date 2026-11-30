@@ -56,3 +56,86 @@ cashier.getBill([2,3,5],[5,3,2]);                    // return 2500.0.  7<sup>th
 	<li>At most <code>1000</code> calls will be made to <code>getBill</code>.</li>
 	<li>Answers within <code>10<sup>-5</sup></code> of the actual value will be accepted.</li>
 </ul>
+
+---
+
+## 🧠 AI Explanation
+
+### 💡 Intuition
+
+The problem requires tracking the sequence of incoming customers, calculating the total bill for each customer based on product prices, and applying a percentage discount every time the $n$-th customer pays.
+
+To implement this:
+1. Fast product price lookup is needed. A **Hash Table (`HashMap`)** allows mapping each `product_id` directly to its `price` in $O(1)$ average time.
+2. A single counter `customers` tracks the total number of customers processed so far.
+3. Checking `customers % n == 0` determines whether the current customer is eligible for the discount.
+
+---
+
+### 🔍 Approach
+
+1. **Initialization (`Cashier` Constructor):**
+   - Stores `n` and `discount` in class member variables.
+   - Loops through the `products` and `prices` arrays and populates the `price` hash map (`products[i] -> prices[i]`).
+
+2. **Calculating Bill (`getBill` Method):**
+   - **Customer Counter:** Increments `customers` by 1 at the start of each `getBill` invocation.
+   - **Subtotal Calculation:** Iterates through the given `product` array, looks up each product's unit price in `price`, multiplies it by the corresponding quantity in `amount`, and accumulates the sum into `bill`. 
+   - Note that `bill` is defined as a `long` to guard against potential integer overflow during accumulative multiplication.
+   - **Discount Condition:** Checks if `customers % n == 0`:
+     - If `true`, applies the discount: `bill * (100 - discount) / 100.0` and returns the resulting `double`.
+     - If `false`, returns the total `bill` as a `double` without discount.
+
+---
+
+### 🧩 Algorithm
+
+- **Data Structures:** 
+  - `HashMap<Integer, Integer>` to store product ID to unit price mapping.
+- **State Variables:** 
+  - `customers` (integer counter starting at 0).
+- **Formula:**
+  - Standard bill calculation: $\text{bill} = \sum (\text{price}[\text{product}[j]] \times \text{amount}[j])$
+  - Discounted bill calculation: $\text{bill} \times \frac{100 - \text{discount}}{100.0}$
+
+---
+
+### ✅ Why This Works
+
+- **Correct Pricing:** The `HashMap` maps each unique product ID to its exact price, allowing immediate retrieval during the subtotal calculation.
+- **Correct Discount Trigger:** Incrementing `customers` on every `getBill` call ensures that every $n$-th call (when `customers % n == 0`) correctly receives the discount.
+- **Floating-Point Precision:** Dividing by `100.0` (a floating-point literal) promotes the operation to `double` arithmetic, avoiding integer division truncation (e.g., avoiding `50 / 100` evaluating to `0`).
+
+---
+
+### ⏱️ Complexity
+
+- **Constructor (`Cashier`):**
+  - **Time Complexity:** $O(M)$, where $M$ is the length of `products`. Each product is inserted into the map once.
+  - **Space Complexity:** $O(M)$ auxiliary space to store the mapping in the `HashMap`.
+
+- **`getBill` Method:**
+  - **Time Complexity:** $O(K)$, where $K$ is the length of the input array `product`. Each lookup and arithmetic operation takes $O(1)$ time on average.
+  - **Space Complexity:** $O(1)$ auxiliary space as it only uses local primitive variables.
+
+---
+
+### 🧠 DSA Pattern
+
+- **Hashing (`HashMap`):** Used to map product IDs to their respective prices for $O(1)$ average time lookups.
+- **Class Design / Simulation:** State management using instance variables to track total customers across multiple method calls.
+
+---
+
+### ⚠️ Common Mistakes
+
+1. **Integer Division Truncation:** Writing `(100 - discount) / 100` using integer division yields `0` for any `discount < 100`. The code correctly uses floating-point division `/ 100.0`.
+2. **Timing of Counter Increment:** Incrementing `customers` *after* the modulo check or forgetting to increment it at all would cause incorrect customers to receive discounts.
+3. **Data Type Overflow:** Using a standard 32-bit `int` for `bill` could risk overflow if prices or amounts are large; using `long` prevents this.
+
+---
+
+### 🚀 Optimization Notes
+
+- **Array-based Lookup:** The constraints state `1 <= products[i] <= 200`. Instead of a `HashMap<Integer, Integer>`, a flat array `int[] price = new int[201]` could be used. This avoids auto-boxing `Integer` objects and hash collisions, improving runtime efficiency and memory usage.
+- **Counter Reset:** Resetting `customers = 0` whenever `customers % n == 0` prevents `customers` from growing infinitely large over millions of queries (though given the 1000 call constraint, overflow is not an issue in this specific problem).
