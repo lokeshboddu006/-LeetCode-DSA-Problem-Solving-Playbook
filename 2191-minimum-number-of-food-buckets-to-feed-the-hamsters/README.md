@@ -42,3 +42,18 @@ It can be shown that if we place only one food bucket, one of the hamsters will 
 	<li><code>1 &lt;= hamsters.length &lt;= 10<sup>5</sup></code></li>
 	<li><code>hamsters[i]</code> is either<code>&#39;H&#39;</code> or <code>&#39;.&#39;</code>.</li>
 </ul>
+
+---
+
+## 🧠 AI Explanation
+
+`) and the `.replace()` calls.
+
+### 🧠 DSA Pattern
+- **Greedy** (maximizing shared buckets via pattern matching)
+- **String Manipulation / Pattern Matching**
+
+### ⚠️ Common Mistakes
+- **Overlooking Boundary Conditions**: Forgetting that boundaries cannot hold buckets. Adding `"H"` to both ends elegantly handles left and right edge cases without writing explicit boundary checks (`i == 0` or `i == n - 1`).
+- **Assuming `String.replace` mutates in-place**: In Java, strings are immutable, so `replace()` creates new strings.
+- **Overcounting overlapping `H.H`**: In `"H.H.H"`, there are two potential `"H.H"` matches, but only 1 can share a bucket (placing a bucket at index 1 leaves index 4 needing another bucket). Java's `replace` naturally handles non-overlapping matches left-to-right.
