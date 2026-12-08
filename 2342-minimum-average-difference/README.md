@@ -45,3 +45,83 @@ The average difference of index 0 is: |0 / 1 - 0| = |0 - 0| = 0.
 	<li><code>1 &lt;= nums.length &lt;= 10<sup>5</sup></code></li>
 	<li><code>0 &lt;= nums[i] &lt;= 10<sup>5</sup></code></li>
 </ul>
+
+---
+
+## 🧠 AI Explanation
+
+### 💡 Intuition
+
+To find the index with the minimum average difference, we need to calculate the average of all elements up to index `i` (left side) and compare it with the average of elements strictly after index `i` (right side). 
+
+Instead of re-calculating the sum of the left and right subarrays from scratch for every index (which would take $O(n)$ time per index and $O(n^2)$ overall), this solution uses a total sum technique. By first calculating the total sum of the entire array, we can dynamically adjust the left sum and right sum in $O(1)$ time as we iterate through the array from left to right.
+
+### 🔍 Approach
+
+1. **Calculate Total Sum (`rightSum`)**:
+   - Compute the sum of all elements in `nums` and store it in `rightSum`.
+   - Initialize `leftSum` to `0`.
+
+2. **Initialize Best Match Trackers**:
+   - `minDiff` is initialized to `Long.MAX_VALUE` to hold the smallest absolute average difference found so far.
+   - `bestIndex` is set to `0`.
+
+3. **Iterate Through Array**:
+   - Loop through `i` from `0` to `n - 1`.
+   - At each step:
+     - Shift `nums[i]` from `rightSum` to `leftSum`: `leftSum += nums[i]` and `rightSum -= nums[i]`.
+     - Calculate `leftAvg`: `leftSum / (i + 1)`.
+     - Calculate `rightAvg`: If `i == n - 1`, there are no elements remaining on the right, so set `rightAvg = 0` per the problem requirements. Otherwise, compute `rightSum / (n - 1 - i)`.
+     - Compute absolute difference `diff = Math.abs(leftAvg - rightAvg)`.
+     - If `diff < minDiff`, update `minDiff = diff` and `bestIndex = i`.
+
+4. **Return Answer**:
+   - Return `bestIndex` after checking all indices.
+
+### 🧩 Algorithm
+
+1. `rightSum = sum(nums)`
+2. `leftSum = 0`, `minDiff = ∞`, `bestIndex = 0`
+3. For $i = 0$ to $n - 1$:
+   - $\text{leftSum} \leftarrow \text{leftSum} + \text{nums}[i]$
+   - $\text{rightSum} \leftarrow \text{rightSum} - \text{nums}[i]$
+   - $\text{leftAvg} \leftarrow \lfloor \text{leftSum} / (i + 1) \rfloor$
+   - $\text{rightAvg} \leftarrow \begin{cases} 0 & \text{if } i = n - 1 \\ \lfloor \text{rightSum} / (n - 1 - i) \rfloor & \text{if } i < n - 1 \end{cases}$
+   - $\text{diff} \leftarrow |\text{leftAvg} - \text{rightAvg}|$
+   - If $\text{diff} < \text{minDiff}$:
+     - $\text{minDiff} \leftarrow \text{diff}$
+     - $\text{bestIndex} \leftarrow i$
+4. Return `bestIndex`
+
+### ✅ Why This Works
+
+- **Constant-time state transitions**: Shifting `nums[i]` from `rightSum` to `leftSum` maintains the accurate prefix sum (left elements) and suffix sum (right elements) without recalculating sums.
+- **Handling division by zero**: The ternary guard `(i == n - 1) ? 0 : rightSum / (n - 1 - i)` prevents dividing by zero on the final element where `n - 1 - i = 0`.
+- **Handling integer overflow**: Using `long` for `leftSum`, `rightSum`, `leftAvg`, `rightAvg`, and `minDiff` prevents 32-bit integer overflow during summation (since maximum array sum can reach $10^5 \times 10^5 = 10^{10}$, exceeding `Integer.MAX_VALUE`).
+- **Tie-breaking rule**: The condition `diff < minDiff` uses strict inequality. If a new index produces an average difference equal to the current minimum, `bestIndex` is not updated, ensuring the smallest index is preserved.
+
+### ⏱️ Complexity
+
+- **Time Complexity:** $\mathcal{O}(n)$
+  - First pass computes total sum in $\mathcal{O}(n)$ time.
+  - Second pass evaluates each index from $0$ to $n-1$ performing $\mathcal{O}(1)$ operations per step.
+  - Total time complexity is $\mathcal{O}(n) + \mathcal{O}(n) = \mathcal{O}(n)$.
+
+- **Space Complexity:** $\mathcal{O}(1)$
+  - The solution only uses a few scalar variables (`leftSum`, `rightSum`, `minDiff`, `bestIndex`, etc.), requiring $\mathcal{O}(1)$ auxiliary space.
+
+### 🧠 DSA Pattern
+
+- **Prefix Sum / Suffix Sum** (Running sum optimization)
+- **Array Traversal**
+
+### ⚠️ Common Mistakes
+
+1. **Integer Overflow**: Using `int` instead of `long` for `rightSum` and `leftSum`. The sum of $10^5$ elements each up to $10^5$ can be up to $10^{10}$, which overflows 32-bit signed integers.
+2. **Division by Zero**: Forgetting that when $i = n - 1$, the right array has $0$ elements, leading to division by zero if not checked explicitly.
+3. **Updating on Equal Differences**: Using `<=` instead of `<` in `diff < minDiff` would cause the algorithm to overwrite `bestIndex` with a larger index when differences are equal, violating the requirement to return the smallest index.
+
+### 🚀 Optimization Notes
+
+- This solution is already optimal in terms of both time complexity ($\mathcal{O}(n)$) and space complexity ($\mathcal{O}(1)$).
+- It avoids allocating additional arrays for prefix sums by dynamically updating `leftSum` and `rightSum` in place during traversal.
