@@ -1,192 +1,225 @@
 # LeetCode DSA Problem-Solving Playbook
 
-### A structured collection of solutions, algorithmic approaches, and code-level explanations built through consistent problem-solving.
+### Understand the Problem. Explore the Approach. Master the Solution.
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Language-Java-orange?style=for-the-badge&logo=openjdk&logoColor=white](https://img.shields.io/badge/Language-Java-orange?style=for-the-badge\&logo=openjdk\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Focus-Data%20Structures%20%26%20Algorithms-blue?style=for-the-badge](https://img.shields.io/badge/Focus-Data%20Structures%20%26%20Algorithms-blue?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Documentation-Structured%20%26%20Detailed-success?style=for-the-badge](https://img.shields.io/badge/Documentation-Structured%20%26%20Detailed-success?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Status-Actively%20Maintained-brightgreen?style=for-the-badge](https://img.shields.io/badge/Status-Actively%20Maintained-brightgreen?style=for-the-badge)" /> \</p>
+An evolving, publicly accessible knowledge base of LeetCode solutions, algorithmic approaches, and in-depth AI-powered technical explanations — designed to make Data Structures and Algorithms more understandable, accessible, and practical.
 
----
+![Java](https://img.shields.io/badge/Language-Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![LeetCode](https://img.shields.io/badge/Platform-LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)
+![AI](https://img.shields.io/badge/AI-Powered%20Explanations-8B5CF6?style=for-the-badge)
+![DSA](https://img.shields.io/badge/Focus-Data%20Structures%20%26%20Algorithms-2563EB?style=for-the-badge)
 
-## About the Repository
+![Public Repository](https://img.shields.io/badge/Access-Public-22C55E?style=flat-square)
+![Documentation](https://img.shields.io/badge/Documentation-Continuously%20Updated-0891B2?style=flat-square)
+![Learning](https://img.shields.io/badge/Learning-Concept%20Driven-7C3AED?style=flat-square)
 
-**LeetCode DSA Problem-Solving Playbook** is a continuously evolving collection of Data Structures and Algorithms problems solved through consistent practice, experimentation, and analytical problem-solving.
-
-This repository is more than a collection of submitted solutions. It is designed to preserve the reasoning behind each implementation, document the algorithms and techniques involved, and create a structured reference for understanding and revisiting previously solved problems.
-
-Each problem is organized independently, with its corresponding source code and detailed documentation covering the intuition, approach, algorithm, correctness, and complexity analysis.
-
-The primary objective is simple:
-
-**Solve. Understand. Analyze. Document. Improve. Repeat.**
+**[Overview](#overview) · [AI Explanations](#ai-powered-solution-explanations) · [DSA Topics](#dsa-topics) · [Explore](#explore-the-repository) · [Contact](#contact--connect)**
 
 ---
 
-## Repository Highlights
+## Overview
 
-- **Organized Problem Collection:** Individual directories for solved problems, making solutions easy to locate and revisit.
-- **Implementation-Focused Explanations:** Detailed breakdowns explaining the actual submitted code rather than unrelated alternative implementations.
-- **Algorithmic Intuition:** Understand the key observation and reasoning behind each solution.
-- **Step-by-Step Approaches:** Follow the execution flow, important variables, conditions, loops, and data structures.
-- **Complexity Analysis:** Time and auxiliary space complexity with explanations.
-- **DSA Pattern Recognition:** Identify recurring problem-solving techniques and algorithmic patterns.
-- **Optimization Insights:** Understand relevant performance considerations and implementation improvements.
-- **Continuously Updated Documentation:** Problem explanations are maintained alongside their respective solutions.
+**LeetCode DSA Problem-Solving Playbook** is a public learning resource dedicated to building a comprehensive collection of LeetCode solutions accompanied by detailed, implementation-focused explanations.
+
+Designed for students, developers, coding enthusiasts, and technical interview aspirants, the repository aims to make algorithmic problem-solving accessible through structured documentation, practical implementations, and AI-assisted technical analysis.
+
+Beyond providing solutions, it emphasizes understanding the reasoning behind an algorithm, evaluating alternative approaches, identifying implementation limitations, and recognizing reusable problem-solving patterns.
+
+The long-term objective is to progressively document LeetCode problems across all difficulty levels and major algorithmic categories.
+
+> **Don't just learn what the solution is. Understand why it works, how it works, and when it works best.**
 
 ---
 
-## Problem Documentation Structure
+## AI-Powered Solution Explanations
 
-Every problem directory maintains its own solution and documentation.
+![Code Analysis](https://img.shields.io/badge/Code-Intelligence-6366F1?style=flat-square)
+![Algorithmic Reasoning](https://img.shields.io/badge/Algorithmic-Reasoning-0891B2?style=flat-square)
+![Optimization](https://img.shields.io/badge/Performance-Analysis-16A34A?style=flat-square)
 
-The explanations follow a consistent structure:
+At the core of this repository is an AI-powered documentation system that transforms submitted source code into structured, problem-specific technical explanations.
 
-| Section            | Description                                          |
-| ------------------ | ---------------------------------------------------- |
-| Intuition          | The key observation behind the implemented solution. |
-| Approach           | Step-by-step explanation of the implementation.      |
-| Algorithm          | The exact algorithm and logic used.                  |
-| Why This Works     | Reasoning behind the correctness of the solution.    |
-| Complexity         | Time and space complexity analysis.                  |
-| DSA Pattern        | The primary algorithmic pattern involved.            |
-| Common Mistakes    | Important implementation mistakes and edge cases.    |
-| Optimization Notes | Relevant performance and implementation insights.    |
+Rather than generating generic solutions, the AI analyzes the actual implementation, its algorithmic logic, data structures, execution flow, and computational complexity.
 
-### Example
+The explanations are designed to bridge the gap between obtaining an accepted solution and genuinely understanding the algorithm behind it.
 
-A typical problem directory follows this organization:
+### Explanation Framework
+
+| Analysis Layer | What Readers Learn |
+|:---|:---|
+| 🧩 **Problem Understanding** | Requirements, constraints, expected behavior, and key observations. |
+| 💡 **Algorithmic Intuition** | The fundamental reasoning that leads to the solution. |
+| 🔍 **Solution Approach** | A step-by-step breakdown of the algorithmic strategy. |
+| ⚖️ **Approach Evaluation** | Why the selected approach is suitable and how it compares with relevant alternatives. |
+| 💻 **Code-Level Explanation** | The purpose of variables, loops, conditions, data structures, and important operations. |
+| 🧪 **Execution Walkthrough** | How the algorithm processes input and produces output through illustrative examples, where useful. |
+| ✅ **Correctness Reasoning** | Why the algorithm works under the given problem constraints. |
+| ⏱️ **Time Complexity** | Computational cost and scalability of the implementation. |
+| 💾 **Space Complexity** | Auxiliary memory requirements and data-structure usage. |
+| ⚠️ **Edge Cases & Limitations** | Boundary conditions, potential failure scenarios, and implementation pitfalls. |
+| 🚀 **Optimization Insights** | Possible improvements, performance trade-offs, and more efficient alternatives. |
+| 🎯 **DSA Pattern Recognition** | Reusable algorithmic techniques applicable to similar problems. |
+
+### Beyond the Accepted Solution
+
+The documentation aims to answer four fundamental questions:
+
+| Question | Focus |
+|:---|:---|
+| **Why does it work?** | Algorithmic reasoning and correctness. |
+| **Why choose this approach?** | Efficiency, suitability, and comparison with alternatives. |
+| **Where can it fail?** | Incorrect assumptions, edge cases, limitations, and performance bottlenecks. |
+| **Can it be improved?** | Optimization opportunities and alternative strategies. |
+
+An accepted solution is not necessarily the most efficient or universally optimal solution. The explanations emphasize understanding the trade-offs between execution time, memory consumption, implementation complexity, and problem constraints.
+
+AI-assisted explanations are intended to support learning and independent reasoning. Technical claims should be reviewed and verified where necessary.
+
+---
+
+## Solution Analysis Framework
+
+```mermaid
+flowchart TD
+    A(["LeetCode Problem"]) --> B["Problem Understanding"]
+    B --> C["Algorithmic Intuition"]
+    C --> D["Solution Implementation"]
+    D --> E["AI-Powered Code Analysis"]
+
+    E --> F["Approach and Correctness"]
+    E --> G["Code Walkthrough"]
+    E --> H["Complexity and Optimization"]
+    E --> I["Edge Cases and Limitations"]
+
+    F --> J["Structured Documentation"]
+    G --> J
+    H --> J
+    I --> J
+
+    J --> K(["Reusable DSA Knowledge"])
+
+    classDef problem fill:#17365D,stroke:#60A5FA,color:#FFFFFF
+    classDef analysis fill:#4C1D95,stroke:#A78BFA,color:#FFFFFF
+    classDef detail fill:#164E63,stroke:#22D3EE,color:#FFFFFF
+    classDef result fill:#14532D,stroke:#4ADE80,color:#FFFFFF
+
+    class A,B,C,D problem
+    class E analysis
+    class F,G,H,I detail
+    class J,K result
+```
+
+Each new documented solution contributes to a continuously growing knowledge base, connecting source code with algorithmic reasoning and technical understanding.
+
+---
+
+## DSA Topics
+
+The repository aims to cover a broad range of fundamental and advanced Data Structures and Algorithms concepts.
+
+| Data Structures | Algorithms & Techniques |
+|:---|:---|
+| Arrays & Strings | Searching & Sorting |
+| Linked Lists | Two Pointers |
+| Stacks & Queues | Sliding Window |
+| Hash Maps & Hash Sets | Binary Search |
+| Trees & Binary Search Trees | Recursion & Backtracking |
+| Graphs | Breadth-First & Depth-First Search |
+| Heaps & Priority Queues | Greedy Algorithms |
+| Tries | Dynamic Programming |
+| Disjoint Set Union | Graph Algorithms |
+| Matrices | Bit Manipulation |
+| Monotonic Structures | Prefix Sum |
+| Advanced Data Structures | Mathematics & Number Theory |
+
+### Problem Difficulty
+
+![Easy](https://img.shields.io/badge/Difficulty-Easy-00B8A3?style=for-the-badge)
+![Medium](https://img.shields.io/badge/Difficulty-Medium-FFC01E?style=for-the-badge)
+![Hard](https://img.shields.io/badge/Difficulty-Hard-FF375F?style=for-the-badge)
+
+Problem coverage continues to expand as new solutions and explanations are added.
+
+---
+
+## Repository Structure
+
+Each problem is maintained in an independent directory containing its solution and associated technical documentation.
 
 ```text
-1-two-sum/
+LeetCode-DSA-Problem-Solving-Playbook/
 │
-├── README.md
-└── Solution.java
+├── 1-two-sum/
+│   ├── README.md
+│   └── Solution.java
+│
+├── 101-symmetric-tree/
+│   ├── README.md
+│   └── Solution.java
+│
+├── 102-binary-tree-level-order-traversal/
+│   ├── README.md
+│   └── Solution.java
+│
+├── ...
+│
+└── README.md
 ```
 
-The source file contains the submitted implementation, while the corresponding README provides the problem context and its detailed solution explanation.
+| Component | Purpose |
+|:---|:---|
+| Java Source Code | The corresponding problem implementation. |
+| Problem README | Detailed AI-assisted explanation, algorithmic reasoning, complexity analysis, and optimization insights. |
+
+*The directory structure is illustrative; individual source filenames may vary.*
 
 ---
 
-## DSA Topics Covered
+## Explore the Repository
 
-The repository includes problems involving different data structures, algorithms, and problem-solving techniques.
+The repository is freely accessible to anyone interested in learning, practicing, or revising Data Structures and Algorithms.
 
-| Category                 | Topics                                        |
-| ------------------------ | --------------------------------------------- |
-| Arrays & Strings         | Array Manipulation, String Processing         |
-| Searching & Sorting      | Binary Search, Sorting Algorithms             |
-| Linked Lists             | Traversal, Reversal, Pointer Techniques       |
-| Stacks & Queues          | Stack Operations, Queue-Based Problems        |
-| Hashing                  | Hash Maps, Hash Sets                          |
-| Trees & Binary Trees     | Traversals, Tree Properties, BST              |
-| Graphs                   | Graph Traversal, BFS, DFS                     |
-| Dynamic Programming      | Recurrence Relations, Memoization, Tabulation |
-| Greedy Algorithms        | Local Optimal Choices                         |
-| Two Pointers             | Pointer-Based Array and String Techniques     |
-| Sliding Window           | Fixed and Variable Window Techniques          |
-| Recursion & Backtracking | Recursive Exploration and State Management    |
-| Heaps                    | Priority Queues and Heap Operations           |
-| Bit Manipulation         | Bitwise Operations and Number Properties      |
-| Mathematics              | Mathematical Observations and Number Theory   |
+To explore a problem:
 
-*This is the topic classification framework for the repository, not a claim that every category is already comprehensively covered.*
+1. Locate the problem using its LeetCode number or title.
+2. Read the corresponding problem explanation.
+3. Understand the algorithmic intuition and selected approach.
+4. Explore the Java implementation and code-level reasoning.
+5. Analyze complexity, limitations, and optimization opportunities.
+6. Attempt the problem independently and apply the underlying pattern.
 
----
-
-## Technology & Languages
-
-- **Primary Programming Language:** Java
-- **Version Control:** Git and GitHub
-- **Workflow Automation:** GitHub Actions
-- **AI-Assisted Documentation:** Google Gemini API
-- **Scripting:** Python
-
----
-
-## Continuous Problem-Solving Workflow
-
-The repository follows a continuous development and documentation process.
-
-```text
-       Problem Solving
-              |
-              v
-      Solution Submission
-              |
-              v
-     Repository Synchronization
-              |
-              v
-       Source Code Update
-              |
-              v
-       Workflow Execution
-              |
-              v
-     AI-Based Code Analysis
-              |
-              v
-   Explanation Generation
-              |
-              v
-      Problem README Update
-              |
-              v
-       Versioned Documentation
-```
-
-This process helps maintain a consistent record of solved problems and their explanations, reducing repetitive documentation work and keeping the repository organized as it grows.
-
----
-
-## How to Explore
-
-1. Browse the repository to find a problem using its problem number or title.
-2. Open the corresponding problem directory.
-3. Review the source code to understand the implementation.
-4. Read the problem-specific README for intuition, approach, algorithm, and complexity analysis.
-5. Revisit the explanation whenever you need to revise the underlying DSA concept.
-
-### Run a Solution Locally
-
-Clone the repository:
+### Clone the Repository
 
 ```bash
 git clone https://github.com/lokeshboddu006/LeetCode-DSA-Problem-Solving-Playbook.git
 ```
 
-Navigate to a problem directory:
-
-```bash
-cd LeetCode-DSA-Problem-Solving-Playbook/1-two-sum
-```
-
-Compile and execute a Java solution:
-
-```bash
-javac Solution.java
-java Solution
-```
-
-*Execution instructions may vary depending on the individual solution and its entry point.*
+Solutions can be explored locally or directly through GitHub. LeetCode-style implementations may require a test harness or additional class definitions to execute independently.
 
 ---
 
-## Repository Philosophy
+## Built for the Learning Community
 
-Problem-solving is not just about obtaining an accepted submission. It is about understanding why an algorithm works, recognizing patterns, evaluating complexity, and developing the ability to apply those concepts to unfamiliar problems.
+This repository is intended for students learning DSA, developers preparing for technical interviews, competitive programmers revising algorithmic patterns, and anyone interested in developing stronger problem-solving skills.
 
-This repository reflects that philosophy by preserving both the implementation and the reasoning behind it.
+The objective is to make algorithmic knowledge accessible through clear explanations, practical code, and meaningful technical analysis.
 
-**The goal is not simply to solve more problems. It is to become better at solving problems.**
+**Learn the concept. Understand the implementation. Apply the technique.**
 
 ---
 
-## Connect
+## Contact & Connect
 
 **Lokesh Boddu**
 
-- GitHub: [@lokeshboddu006](https://github.com/lokeshboddu006)
-- LinkedIn: [linkedin.com/in/lokeshboddu006](https://www.linkedin.com/in/lokeshboddu006)
+[![Gmail](https://img.shields.io/badge/Gmail-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:YOUR_EMAIL@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/lokeshboddu006/)
+[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/lokeshboddu006)
+
+Suggestions, technical feedback, and documentation improvements are welcome.
 
 ---
 
-\<p align="center">   \<b>Think Deeply. Code Efficiently. Learn Continuously.\</b>   \<br/>   \<sub>One problem at a time. One improvement every day.\</sub> \</p>
+### THINK DEEPLY. CODE EFFICIENTLY. SOLVE BETTER.
+
+*One problem. Multiple perspectives. Deeper understanding.*
