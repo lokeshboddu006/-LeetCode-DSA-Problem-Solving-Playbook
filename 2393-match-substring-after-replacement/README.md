@@ -49,3 +49,91 @@ Now sub = &quot;l33tb&quot; is a substring of s, so we return true.
 	<li><code>s</code> and <code>sub</code> consist of uppercase and lowercase English letters and digits.</li>
 	<li><code>old<sub>i</sub></code> and <code>new<sub>i</sub></code> are either uppercase or lowercase English letters or digits.</li>
 </ul>
+
+---
+
+## 🧠 AI Explanation
+
+### 💡 Intuition
+
+To check if `sub` can match a substring of `s` after replacing characters, we need to know whether any given character `old` in `sub` can be legally transformed into a character `new` in `s`.
+
+Instead of performing linear searches over `mappings` repeatedly during string comparison, the solution precomputes a 2D lookup table `canMap` where `canMap[old][new]` is `true` if `old` can be converted to `new` (or if `old == new`). Once this $128 \times 128$ lookup table is built using ASCII character indices, checking whether `sub[j]` can match `s[i + j]` becomes a constant-time $O(1)$ operation.
+
+With fast $O(1)$ lookups, the algorithm checks every possible starting position `i` in `s` to see if all $m$ characters of `sub` can match the corresponding contiguous substring of `s`.
+
+---
+
+### 🔍 Approach
+
+1. **Build the Mapping Matrix**:
+   - Create a `128 x 128` boolean array `canMap`.
+   - Initialize `canMap[c][c] = true` for all ASCII characters $0 \le c < 128$, because any character matches itself without any replacement.
+   - For each pair `[old, new]` in `mappings`, set `canMap[m[0]][m[1]] = true`. Note that this is directional: `sub`'s character `m[0]` can be replaced by `m[1]`, but not vice versa.
+
+2. **Slide and Validate Substring**:
+   - Let $n = \text{s.length()}$ and $m = \text{sub.length()}$.
+   - Iterate through every valid starting index $i$ in `s` from $0$ up to $n - m$.
+   - For each index $i$, match characters position-by-position using an index $j$ from $0$ to $m - 1$.
+   - If `canMap[sub.charAt(j)][s.charAt(i + j)]` is `true`, increment $j$.
+   - If $j$ reaches $m$, the entire string `sub` successfully matches the substring of `s` starting at index $i$, so return `true`.
+
+3. **Return Default Result**:
+   - If no starting index $i$ produces a full match of length $m$, return `false`.
+
+---
+
+### 🧩 Algorithm
+
+1. **Pre-processing / State Table**:
+   $$\text{canMap}[u][v] = \begin{cases} \text{true} & \text{if } u = v \text{ or } (u, v) \in \text{mappings} \\ \text{false} & \text{otherwise} \end{cases}$$
+
+2. **Substring Match Search**:
+   - Loop $i$ from $0$ to $n - m$:
+     - Set $j = 0$.
+     - While $j < m$ and $\text{canMap}[\text{sub}[j]][\text{s}[i + j]] = \text{true}$:
+       - $j = j + 1$.
+     - If $j == m$, return `true`.
+   - Return `false`.
+
+---
+
+### ✅ Why This Works
+
+- **Self-matching Correctness**: Initializing `canMap[c][c] = true` handles characters in `sub` that do not need replacement.
+- **Directional Mapping**: The problem states we can replace an `old` character in `sub` with a `new` character in `s`. The table sets `canMap[m[0]][m[1]] = true`, correctly allowing only transformations from `sub`'s character to `s`'s character.
+- **Exhaustive Window Evaluation**: Checking all starting positions $i \in [0, n - m]$ guarantees that if a valid substring alignment exists anywhere in `s`, the algorithm will find it and return `true` immediately.
+
+---
+
+### ⏱️ Complexity
+
+- **Time Complexity**: 
+  - **Mapping Initialization**: $O(128 + |\text{mappings}|) = O(|\text{mappings}|)$ since 128 is a constant.
+  - **Matching Phase**: The outer loop runs at most $n - m + 1$ times, and the inner loop runs at most $m$ times. In the worst case, this takes $O((n - m + 1) \cdot m) = O(n \cdot m)$ time.
+  - **Total Time Complexity**: $\mathcal{O}(n \cdot m + |\text{mappings}|)$. Given $n, m \le 5000$, $n \cdot m \le 2.5 \times 10^7$, which executes well within typical execution limits.
+
+- **Space Complexity**: $\mathcal{O}(1)$ auxiliary space. The `canMap` matrix has a fixed size of $128 \times 128 = 16,384$ booleans regardless of the input sizes.
+
+---
+
+### 🧠 DSA Pattern
+
+- **Direct Address Table / Matrix Hashing**: Using a 2D boolean array indexed by ASCII values for $O(1)$ mapping lookups.
+- **Brute-Force / Sliding Match**: Testing all potential substring starting positions $i$ from $0$ to $n - m$.
+
+---
+
+### ⚠️ Common Mistakes
+
+1. **Symmetric Mapping Fallacy**: Assuming mappings are bidirectional (i.e., setting `canMap[m[1]][m[0]] = true`). The problem only permits replacing `old` in `sub` with `new` in `s`, not the reverse.
+2. **Transitive Mapping Fallacy**: Assuming chained replacements are allowed (e.g., $a \to b$ and $b \to c$ implying $a \to c$). The code correctly treats each rule in `mappings` as a direct single-step transformation because each character in `sub` can only be replaced at most once.
+3. **Index Out of Bounds**: Forgetting that `i` only needs to go up to $n - m$. Checking past $n - m$ would lead to `StringIndexOutOfBoundsException` when accessing `s.charAt(i + j)`.
+
+---
+
+### 🚀 Optimization Notes
+
+- **Fixed ASCII Array vs Hash Table**: Using `boolean[128][128]` avoids `HashMap` boxing overhead and object allocation, making the lookup instantaneous ($O(1)$ fast array access).
+- **Early Termination**: The inner loop breaks immediately upon the first mismatch at `s.charAt(i + j)`, avoiding unnecessary comparisons for invalid windows.
+- **Direct Return**: The outer loop returns `true` as soon as a valid match is found without evaluating remaining indices.
