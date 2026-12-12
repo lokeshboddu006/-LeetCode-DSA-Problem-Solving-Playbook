@@ -55,3 +55,59 @@ The maximum product is 1200000.</div>
 	<li><code>3 &lt;= nums.length &lt;= 10<sup>5</sup></code></li>
 	<li><code>-10<sup>5</sup> &lt;= nums[i] &lt;= 10<sup>5</sup></code></li>
 </ul>
+
+---
+
+## 🧠 AI Explanation
+
+### 💡 Intuition
+
+To maximize the product of three elements after replacing one element with a value in the range `[-10^5, 10^5]`, we want the overall product to have the maximum possible absolute magnitude and a positive sign. 
+
+Since we are allowed to set the replaced element to any value between `-10^5` and `10^5`, we can choose either `10^5` or `-10^5`. Choosing the sign of the replaced element properly allows us to always make the final product positive (or zero, if zero is forced). Therefore, the magnitude of the product is maximized by selecting the two elements in `nums` with the largest absolute values, and multiplying them by the maximum achievable absolute magnitude of the replaced element, which is `100000` ($10^5$).
+
+### 🔍 Approach
+
+1. **Initialize State**: Maintain two `long` variables, `a` and `b`, both initialized to `0`. These will hold the largest and second-largest absolute values in `nums`.
+2. **Iterate & Update Top 2 Absolute Magnitudes**:
+   - Loop through every integer `x` in `nums`.
+   - Compute `ax = Math.abs(x)` (promoted to `long`).
+   - If `ax >= a`: Shift `a` into `b` (`b = a`), and set `a = ax`.
+   - Else if `ax > b`: Update `b = ax`.
+3. **Calculate Maximum Product**:
+   - Return `100000L * a * b`.
+
+### 🧩 Algorithm
+
+- **Top 2 Absolute Value Scan (Greedy)**:
+  - Maintain `a` (largest absolute value) and `b` (second largest absolute value).
+  - For each `x` in `nums`:
+    $$\text{ax} = |\text{x}|$$
+    $$\text{if } \text{ax} \ge a \implies b = a, \; a = \text{ax}$$
+    $$\text{else if } \text{ax} > b \implies b = \text{ax}$$
+  - Compute the result as:
+    $$\text{Result} = 100000 \times a \times b$$
+
+### ✅ Why This Works
+
+- **Absolute Magnitude Maximization**: The maximum absolute value for the replaced element is $10^5$. To maximize the product, the remaining two distinct elements must be the ones with the largest possible absolute values ($a$ and $b$).
+- **Sign Selection**: The product of the two remaining elements will be either positive, negative, or zero. By replacing the 3rd element with $+10^5$ or $-10^5$, we can always align the signs to make the product non-negative ($\ge 0$). Thus, the maximum product achievable is always $100000 \times a \times b$.
+
+### ⏱️ Complexity
+
+- **Time Complexity**: $\mathcal{O}(N)$, where $N$ is the number of elements in `nums`. The array is scanned once in a single linear loop.
+- **Space Complexity**: $\mathcal{O}(1)$ auxiliary space. Only two `long` variables (`a` and `b`) are used to track the top two absolute values.
+
+### 🧠 DSA Pattern
+
+- **Greedy**: Finding the top two absolute values in a single linear pass to greedily form the maximum product.
+
+### ⚠️ Common Mistakes
+
+- **Integer Overflow**: Multiplying three numbers up to $10^5$ yields values up to $10^{15}$, which exceeds standard 32-bit signed integer limits ($2 \times 10^9$). The code correctly avoids this by using `long` variables and the literal `100000L`.
+- **Ignoring Negative Values**: Assuming negative numbers produce smaller products. Taking `Math.abs(x)` correctly treats large negative numbers as large magnitudes.
+
+### 🚀 Optimization Notes
+
+- The solution is optimal in both time ($\mathcal{O}(N)$) and space ($\mathcal{O}(1)$).
+- Using a single pass instead of sorting `nums` avoids the $\mathcal{O}(N \log N)$ time overhead.
