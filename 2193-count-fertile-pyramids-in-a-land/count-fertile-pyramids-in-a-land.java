@@ -1,24 +1,29 @@
 class Solution {
-public int countPyramids(int[][] grid) {
-        int[][] flipped = grid.clone();
-        Collections.reverse(Arrays.asList(flipped));
-        return count(grid) + count(flipped);
+    public int countPyramids(int[][] grid) {
+        int m = grid.length;
+        return count(grid, m - 1, -1) + count(grid, 0, 1);
     }
-    private int count(int[][] G) {
-        int n = G[0].length, ans = 0;
-        int[] prv = new int[n], cur = new int[n];
-        for (int[] row : G) {
-            cur[0] = row[0];
-            cur[n - 1] = row[n - 1];
-            for (int c = 1; c < n - 1; c++) {
-                int above = Math.min(prv[c], Math.min(prv[c - 1], prv[c + 1]));
-                cur[c] = row[c] * (above + 1);
-                ans += row[c] * above;
+    private int count(int[][] grid, int start, int step) {
+        int m = grid.length, n = grid[0].length;
+        int[] dp = new int[n];
+        int total = 0;
+        for (int i = start; i >= 0 && i < m; i += step) {
+            int prev = 0;
+            for (int j = 0; j < n; j++) {
+                int cur = dp[j];
+                if (grid[i][j] == 0) {
+                    dp[j] = 0;
+                } else {
+                    if (j > 0 && j < n - 1) {
+                        dp[j] = Math.min(Math.min(prev, cur), dp[j + 1]) + 1;
+                    } else {
+                        dp[j] = 1;
+                    }
+                    total += dp[j] - 1;
+                }
+                prev = cur;
             }
-            int[] tmp = prv;
-            prv = cur;
-            cur = tmp;
         }
-        return ans;
+        return total;
     }
 }
