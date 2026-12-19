@@ -53,3 +53,51 @@ The minimum total cost possible can be achieved by dividing <code>nums</code> in
 	<li><code>1 &lt;= nums[i], cost[i] &lt;= 1000</code></li>
 	<li><code>1 &lt;= k &lt;= 1000</code></li>
 </ul>
+
+---
+
+## 🧠 AI Explanation
+
+### 💡 Intuition
+
+The problem asks for the minimum total cost to divide `nums` into $M$ subarrays where the $m$-th subarray (from index $l$ to $r$) costs:
+$$(\text{prefix sum of nums up to } r + k \cdot m) \times (\sum_{x=l}^{r} \text{cost}[x])$$
+
+Notice that the factor $(\text{prefix sum up to } r + k \cdot m)$ for the $m$-th subarray can be rewritten as the sum of incremental terms over all preceding subarrays up to $m$:
+$$\sum_{p=1}^m \Big((N[r_p] - N[r_{p-1}]) + k\Big)$$
+where $N$ represents prefix sums of `nums`.
+
+If we reverse the order of summation across all subarrays, instead of grouping by subarray and multiplying by that subarray's `cost` sum, we can group by transition steps! Each transition from index $i$ to $j$ adds $(N[j] - N[i] + k)$ to the multiplier of **all remaining elements** in `cost` from index $i$ to $n-1$. The sum of all remaining cost elements starting at index $i$ is simply the suffix sum $S[i] = \sum_{x=i}^{n-1} \text{cost}[x]$.
+
+Thus, forming a subarray from index $i$ to $j-1$ adds a cost increment of $(N[j] - N[i] + k) \times S[i]$ to the total sum. This mathematical transformation completely eliminates the need to track the subarray order $m$ in the DP state!
+
+### 🔍 Approach
+
+1. **Prefix Sum of `nums` (`N`)**:
+   - `N` is a 1D `long` array of size $n+1$, where `N[x]` stores the sum of `nums[0 ... x-1]`.
+   - `N[j] - N[i]` yields the sum of elements in `nums` from index $i$ to $j-1$.
+
+2. **Suffix Sum of `cost` (`S`)**:
+   - `S` is a 1D `long` array of size $n+1$, constructed from right to left, where `S[i]` stores the sum of `cost[i ... n-1]`.
+
+3. **Dynamic Programming Array (`dp`)**:
+   - `dp[j]` represents the minimum total cost to partition the prefix `nums[0 ... j-1]` into valid subarrays.
+   - `dp[0]` is initialized to `0` by default.
+
+4. **DP Transitions**:
+   - Iterate $j$ from $1$ to $n$:
+     - Initialize `dp[j] = Long.MAX_VALUE`.
+     - Iterate $i$ from $0$ to $j-1$ (trying all possible previous partition split points):
+       - Update `dp[j]` with `Math.min(dp[j], dp[i] + (N[j] - N[i] + k) * S[i])`.
+   - Return `dp[n]`, which contains the minimum total cost to divide the full array.
+
+### 🧩 Algorithm
+
+- **Precomputations**:
+  - Prefix sum: `N[i + 1] = N[i] + nums[i]` for $i \in [0, n-1]$
+  - Suffix sum: `S[i] = S[i + 1] + cost[i]` for $i \in [n-1, 0]$
+
+- **DP Definition**:
+  - `dp[j]` = minimum accumulated cost to divide `nums[0 ... j-1]`.
+
+- **Base Case**:
