@@ -1,31 +1,34 @@
 class Solution {
     public int minLights(int[] lights) {
-        int[] tes=new int[lights.length+1];
-        int res=0;
-        for(int i=0;i<lights.length;i++){
-            int v=lights[i];
-            if(v>0){
-                int left=Math.max(0,i-v);
-                int right=Math.min(lights.length-1,i+v);
-                tes[left]++;
-                tes[right+1]--;
+        int n = lights.length;
+        int[] diff = new int[n + 1];
+        for (int i = 0; i < n; i++) {
+            if (lights[i] > 0) {
+                int lf = Math.max(0, i - lights[i]);
+                int ri = Math.min(n - 1, i + lights[i]);
+                diff[lf] = diff[lf] + 1;
+                diff[ri + 1] = diff[ri + 1] - 1;
             }
         }
-        boolean[] light=new boolean[lights.length];
-        int t=0;
-        for(int i=0;i<lights.length;i++){
-            t=t+tes[i];
-            if(t>0)
-                light[i]=true;
+        boolean[] vis = new boolean[n];
+        int cl = 0;
+        for (int i = 0; i < n; i++) {
+            cl = cl + diff[i];
+            if (cl > 0) {
+                vis[i] = true;
+            }
         }
-        int ext=-1;
-        for(int i=0;i<lights.length;i++){
-            if(light[i]||i<=ext)
-                continue;
-            res++;
-            int m=Math.min(i+1,lights.length-1);
-            ext=Math.min(light.length-1,m+1);
+        int addB = 0;
+        int i = 0;
+        while (i < n) {
+            if (vis[i]) {
+                i++;
+            } else {
+                addB++;
+                i = i + 3;
+            }
         }
-        return res;
+
+        return addB;
     }
 }
