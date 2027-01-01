@@ -3,14 +3,16 @@
 
 public class Solution extends VersionControl {
     public int firstBadVersion(int n) {
-          int res = 0;
-
-        for (int i = 30; i >= 0; i--) {
-            res |= 1 << i;
-            if (isBadVersion(res))
-                res ^= 1 << i;
+        int low=1;
+        int high=n;
+        while(low<high){
+            int mid=low+(high-low)/2;
+            if(isBadVersion(mid)){
+                high=mid;
+            }else{
+                low=mid+1;
+            }
         }
-
-        return ++res;
+        return low;
     }
 }
