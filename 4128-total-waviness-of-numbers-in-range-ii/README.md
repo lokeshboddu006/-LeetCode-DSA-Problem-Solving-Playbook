@@ -70,3 +70,18 @@ Return the total sum of waviness for all numbers in the range <code>[num1, num2]
 <ul>
 	<li><code>1 &lt;= num1 &lt;= num2 &lt;= 10<sup>15</sup></code>​​​​​​​</li>
 </ul>
+
+---
+
+## 🧠 AI Explanation
+
+patterns).
+  - Time Complexity: $O(P \times \log_{10}(B))$ per call, total $O(P \log_{10}(B))$. Since $\log_{10}(10^{15}) \le 16$ and $P = 480$, operations are around $480 \times 16 \approx 7680$, which runs well under 10 ms.
+  - Space Complexity: $O(1)$ auxiliary space, since `waves` is a static fixed array of size 480.
+
+- **DSA Pattern**:
+  - Digit DP / Digit Position Counting (Combinatorial Digit Counting)
+  - Prefix Subtraction / Range Query Reduction ($f(B) - f(A-1)$)
+
+- **Common Mistakes**:
+  - Forgetting leading zero handling: Patterns with leading zero (e.g. `010`, represented
